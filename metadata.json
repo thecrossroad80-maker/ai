@@ -1,0 +1,7 @@
+{
+  "name": "gpt",
+  "description": "A modern AI chat application with a clean, minimal UI, dark/light mode, and powered by the Gemini API. It features a sleek login page and an intuitive chat interface with a sidebar for history and settings.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Modern Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-blue': '#00BFFF',
+                        'neon-green': '#39FF14',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%, 100%': { opacity: 0.4, transform: 'scale(1)' },
+                            '50%': { opacity: 0.7, transform: 'scale(1.2)' },
+                        },
+                        slideInUp: {
+                            '0%': { transform: 'translateY(50px) scale(0.95)', opacity: 0 },
+                            '100%': { transform: 'translateY(0) scale(1)', opacity: 1 },
+                        },
+                        flyOutUp: {
+                            '0%': { transform: 'translateY(0) scale(1)', opacity: 1 },
+                            '100%': { transform: 'translateY(-120vh) scale(0.8)', opacity: 0 },
+                        },
+                        fadeOutZoomOut: {
+                            '0%': { transform: 'scale(1)', opacity: 1 },
+                            '100%': { transform: 'scale(0.9)', opacity: 0 },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: 0 },
+                            '100%': { opacity: 1 },
+                        },
+                        zoomIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: 0 },
+                            '100%': { transform: 'scale(1)', opacity: 1 },
+                        },
+                        pulse: {
+                            '0%, 100%': { transform: 'scale(1)', filter: 'brightness(1)', 'box-shadow': '0 0 20px theme(colors.neon-blue / 0.4)' },
+                            '50%': { transform: 'scale(1.02)', filter: 'brightness(1.2)', 'box-shadow': '0 0 30px theme(colors.neon-blue / 0.6)' },
+                        },
+                        slideInFromLeft: {
+                            '0%': { transform: 'translateX(-20px)', opacity: 0 },
+                            '100%': { transform: 'translateX(0)', opacity: 1 },
+                        },
+                        slideInFromRight: {
+                            '0%': { transform: 'translateX(20px)', opacity: 0 },
+                            '100%': { transform: 'translateX(0)', opacity: 1 },
+                        },
+                        'card-fade-in': {
+                            '0%': { opacity: 0, transform: 'translateY(20px) scale(0.95)' },
+                            '100%': { opacity: 1, transform: 'translateY(0) scale(1)' },
+                        },
+                        'icon-orbit-email': {
+                            '0%': { transform: 'rotate(0deg) translateX(250px) rotate(0deg) scale(1.2)', opacity: 1 },
+                            '70%': { transform: 'rotate(360deg) translateX(250px) rotate(-360deg) scale(1.2)', opacity: 1 },
+                            '90%': { transform: 'translate(-155px, -65px) scale(0.5)', opacity: 1 },
+                            '100%': { transform: 'translate(-155px, -65px) scale(0.4)', opacity: 0 },
+                        },
+                        orbit: {
+                           '0%': { transform: 'rotate(0deg) translateX(45vw) rotate(0deg)' },
+                           '100%': { transform: 'rotate(360deg) translateX(45vw) rotate(-360deg)' }
+                        },
+                         'solar-flare': {
+                            '0%': { transform: 'scale(0)', opacity: '0.5' },
+                            '40%': { transform: 'scale(25)', opacity: '0.3' },
+                            '100%': { transform: 'scale(35)', opacity: '0' }
+                        }
+                    },
+                    animation: {
+                        glow: 'glow 10s ease-in-out infinite',
+                        slideInUp: 'slideInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        flyOutUp: 'flyOutUp 0.7s cubic-bezier(0.6, -0.28, 0.74, 0.05) forwards',
+                        fadeOutZoomOut: 'fadeOutZoomOut 0.5s ease-out forwards',
+                        fadeIn: 'fadeIn 0.7s ease-in-out forwards',
+                        zoomIn: 'zoomIn 0.5s ease-in-out forwards',
+                        'card-fade-in': 'card-fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards',
+                        'icon-orbit-email': 'icon-orbit-email 3.5s ease-in-out forwards',
+                        'delayed-fade-in': 'fadeIn 0.5s ease-in-out 3s forwards',
+                        pulse: 'pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        slideInFromLeft: 'slideInFromLeft 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        slideInFromRight: 'slideInFromRight 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards',
+                        orbit: 'orbit 200s linear infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+      .themed-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .themed-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .themed-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(156, 163, 175, 0.5); /* gray-400 with 50% opacity */
+        border-radius: 20px;
+        border: 3px solid transparent;
+      }
+      html.dark .themed-scrollbar::-webkit-scrollbar-thumb {
+        background-color: rgba(107, 114, 128, 0.5); /* gray-500 with 50% opacity */
+      }
+       .solar-flare-btn:hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(0, 191, 255, 0) 70%);
+            border-radius: 50%;
+            animation: solar-flare 0.6s ease-out forwards;
+        }
+    </style>
+    <script>
+      // Prevents theme flicker
+      (function() {
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "@lottiefiles/react-lottie-player": "https://aistudiocdn.com/@lottiefiles/react-lottie-player@^3.5.3"
+  }
+}
+</script>
+</head>
+<body class="bg-white dark:bg-gray-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
